@@ -1,0 +1,17 @@
+{
+  "maxWeight": 25,
+  "items": [
+    { "name": "tent", "weight": 11, "value": 30 },
+    { "name": "sleeping bag", "weight": 4, "value": 20 },
+    { "name": "stove", "weight": 3, "value": 12 },
+    { "name": "water", "weight": 8, "value": 25 },
+    { "name": "food", "weight": 6, "value": 22 },
+    { "name": "map", "weight": 1, "value": 8 },
+    { "name": "compass", "weight": 1, "value": 7 },
+    { "name": "first aid kit", "weight": 2, "value": 15 },
+    { "name": "flashlight", "weight": 1, "value": 9 },
+    { "name": "rain jacket", "weight": 3, "value": 14 },
+    { "name": "camera", "weight": 2, "value": 6 },
+    { "name": "book", "weight": 2, "value": 3 }
+  ]
+}

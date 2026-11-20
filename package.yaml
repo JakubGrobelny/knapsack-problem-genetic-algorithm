@@ -32,6 +32,5 @@ executables:
     dependencies:
       - knapsack-ga
       - aeson
-      - bytestring
       - optparse-applicative
       - random

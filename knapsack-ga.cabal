@@ -36,7 +36,6 @@ executable knapsack-ga
   build-depends:
       aeson
     , base >=4.7 && <5
-    , bytestring
     , knapsack-ga
     , optparse-applicative
     , random

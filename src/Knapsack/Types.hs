@@ -28,7 +28,7 @@ instance FromJSON Item where
         value <- o .: "value"
         when (weight < 0) $ fail "item weight must not be negative"
         when (value < 0) $ fail "item value must not be negative"
-        return $ Item { itemName = name, itemWeight = weight, itemValue = value }
+        return $ Item {itemName = name, itemWeight = weight, itemValue = value}
 
 instance FromJSON Problem where
     parseJSON = withObject "Problem" $ \o -> do
