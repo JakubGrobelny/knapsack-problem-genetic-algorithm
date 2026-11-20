@@ -1,0 +1,37 @@
+name:        knapsack-ga
+version:     0.1.0.0
+synopsis:    Simple genetic algorithm solving the 0/1 knapsack problem
+category:    Optimisation
+
+dependencies:
+  - base >= 4.7 && < 5
+
+ghc-options:
+  - -O2
+  - -Wall
+  - -Wcompat
+  - -Widentities
+  - -Wincomplete-record-updates
+  - -Wincomplete-uni-patterns
+  - -Wredundant-constraints
+
+library:
+  source-dirs: src
+  dependencies:
+    - aeson
+    - mtl
+    - random
+    - vector
+
+executables:
+  knapsack-ga:
+    main:        Main.hs
+    source-dirs: app
+    ghc-options:
+      - -rtsopts
+    dependencies:
+      - knapsack-ga
+      - aeson
+      - bytestring
+      - optparse-applicative
+      - random
