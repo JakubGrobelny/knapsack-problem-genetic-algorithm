@@ -11,6 +11,8 @@ category:       Optimisation
 build-type:     Simple
 
 library
+  exposed-modules:
+      Knapsack.Types
   other-modules:
       Paths_knapsack_ga
   hs-source-dirs:

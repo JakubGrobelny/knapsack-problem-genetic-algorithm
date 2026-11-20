@@ -1,0 +1,38 @@
+{-# LANGUAGE OverloadedStrings #-}
+
+module Knapsack.Types
+    ( Item (..)
+    , Problem (..)
+    ) where
+
+import Control.Monad (when)
+import Data.Aeson (FromJSON (..), withObject, (.:), (.:?))
+
+data Item = Item
+    { itemName :: !(Maybe String)
+    , itemWeight :: !Int
+    , itemValue :: !Int
+    }
+    deriving (Show)
+
+data Problem = Problem
+    { problemMaxWeight :: !Int
+    , problemItems :: ![Item]
+    }
+    deriving (Show)
+
+instance FromJSON Item where
+    parseJSON = withObject "Item" $ \o -> do
+        name <- o .:? "name"
+        weight <- o .: "weight"
+        value <- o .: "value"
+        when (weight < 0) $ fail "item weight must not be negative"
+        when (value < 0) $ fail "item value must not be negative"
+        return $ Item { itemName = name, itemWeight = weight, itemValue = value }
+
+instance FromJSON Problem where
+    parseJSON = withObject "Problem" $ \o -> do
+        maxWeight <- o .: "maxWeight"
+        items <- o .: "items"
+        when (maxWeight < 0) $ fail "maxWeight must not be negative"
+        return $ Problem maxWeight items
