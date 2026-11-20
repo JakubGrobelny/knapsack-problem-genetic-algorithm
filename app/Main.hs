@@ -1,10 +1,15 @@
 module Main (main) where
 
 import Control.Exception (IOException, try)
+import Control.Monad (forM_, when)
 import Data.Aeson (eitherDecodeFileStrict)
+import Data.Maybe (fromMaybe)
 import Options.Applicative
 import System.Exit (die)
+import System.Random (mkStdGen, randomRIO)
+import Text.Printf (printf)
 
+import Knapsack.GA
 import Knapsack.Types
 
 data Options = Options
@@ -45,10 +50,37 @@ loadProblem path = do
         Right (Left err) -> die $ "invalid input: " ++ err
         Right (Right problem) -> return problem
 
+printHistory :: [GenerationStats] -> IO ()
+printHistory history = do
+    printf "%10s %10s %12s %10s\n" "Generation" "Best" "Mean" "Best ever"
+    forM_ history $ \(GenerationStats gen best mean bestEver) ->
+        printf "%10d %10d %12.2f %10d\n" gen best mean bestEver
+    putStrLn ""
+
+printResult :: Int -> Problem -> Result -> IO ()
+printResult seed problem result = do
+    printf "Seed: %d\n" seed
+    printf "Generations: %d (%s)\n" (resGenerations result) stopReason
+    printf "Best found in generation: %d\n\n" $ resFoundIn result
+    printf "%4s  %-20s %8s %8s\n" "#" "Name" "Weight" "Value"
+    forM_ (resSelected result) $ \i -> do
+        let item = problemItems problem !! i
+            name = fromMaybe ("item " ++ show (i + 1)) $ itemName item
+        printf "%4d  %-20s %8d %8d\n" (i + 1) name (itemWeight item) $
+            itemValue item
+    printf "\nTotal value: %d\n" $ resValue result
+    printf "Total weight: %d / %d\n" (resWeight result) $
+        problemMaxWeight problem
+  where
+    stopReason = case resStopReason result of
+        GenerationLimit -> "generation limit reached"
+        Stagnation -> "no improvement"
+
 main :: IO ()
 main = do
     opts <- execParser parserInfo
     problem <- loadProblem $ optInput opts
-    putStrLn $ "seed: " ++ maybe "random" show (optSeed opts)
-    putStrLn $ "verbose: " ++ show (optVerbose opts)
-    print problem
+    seed <- maybe (randomRIO (0, 999999)) return $ optSeed opts
+    let result = runGA problem $ mkStdGen seed
+    when (optVerbose opts) $ printHistory $ resHistory result
+    printResult seed problem result

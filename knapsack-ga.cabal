@@ -12,6 +12,7 @@ build-type:     Simple
 
 library
   exposed-modules:
+      Knapsack.GA
       Knapsack.Types
   other-modules:
       Paths_knapsack_ga

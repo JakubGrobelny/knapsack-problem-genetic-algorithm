@@ -3,6 +3,9 @@
 module Knapsack.Types
     ( Item (..)
     , Problem (..)
+    , StopReason (..)
+    , GenerationStats (..)
+    , Result (..)
     ) where
 
 import Control.Monad (when)
@@ -20,6 +23,25 @@ data Problem = Problem
     , problemItems :: ![Item]
     }
     deriving (Show)
+
+data StopReason = GenerationLimit | Stagnation
+
+data GenerationStats = GenerationStats
+    { gsGeneration :: !Int
+    , gsBest :: !Int
+    , gsMean :: !Double
+    , gsBestEver :: !Int
+    }
+
+data Result = Result
+    { resSelected :: ![Int]
+    , resValue :: !Int
+    , resWeight :: !Int
+    , resFoundIn :: !Int
+    , resGenerations :: !Int
+    , resStopReason :: !StopReason
+    , resHistory :: ![GenerationStats]
+    }
 
 instance FromJSON Item where
     parseJSON = withObject "Item" $ \o -> do
