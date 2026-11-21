@@ -17,6 +17,12 @@ populationSize = 100
 stallLimit :: Int
 stallLimit = 200
 
+crossoverProbability :: Double
+crossoverProbability = 0.8
+
+mutationProbability :: Double
+mutationProbability = 0.2
+
 runGA :: Problem -> StdGen -> Result
 runGA problem = evalState $ generate problem >>= runGA' problem 0 0 empty
   where
