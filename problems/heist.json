@@ -1,0 +1,25 @@
+{
+  "maxWeight": 35,
+  "items": [
+    { "name": "gold bar", "weight": 12, "value": 600 },
+    { "name": "ruby necklace", "weight": 1, "value": 120 },
+    { "name": "jade dragon statue", "weight": 9, "value": 310 },
+    { "name": "ancient scroll", "weight": 1, "value": 90 },
+    { "name": "silver candelabra", "weight": 6, "value": 140 },
+    { "name": "emerald ring", "weight": 1, "value": 150 },
+    { "name": "marble bust", "weight": 15, "value": 280 },
+    { "name": "crystal skull", "weight": 4, "value": 220 },
+    { "name": "pearl tiara", "weight": 2, "value": 260 },
+    { "name": "bronze shield", "weight": 8, "value": 160 },
+    { "name": "ivory chess set", "weight": 5, "value": 190 },
+    { "name": "sapphire brooch", "weight": 1, "value": 110 },
+    { "name": "jeweled egg", "weight": 2, "value": 330 },
+    { "name": "rare stamp album", "weight": 3, "value": 170 },
+    { "name": "antique pocket watch", "weight": 1, "value": 85 },
+    { "name": "diamond earrings", "weight": 1, "value": 240 },
+    { "name": "viking helmet", "weight": 4, "value": 130 },
+    { "name": "porcelain vase", "weight": 7, "value": 210 },
+    { "name": "platinum crown", "weight": 5, "value": 450 },
+    { "name": "oil painting", "weight": 10, "value": 520 }
+  ]
+}
