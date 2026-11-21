@@ -24,7 +24,7 @@ mutationProbability :: Double
 mutationProbability = 0.2
 
 runGA :: Problem -> StdGen -> Result
-runGA problem = evalState $ generate problem >>= runGA' problem 0 0 empty
+runGA problem = evalState $ generate problem >>= runGA' problem 0 0 empty []
   where
     empty = U.replicate (length $ problemItems problem) False
 
@@ -39,9 +39,10 @@ runGA'
     -> Generation
     -> Generation
     -> Chromosome
+    -> [GenerationStats]
     -> Population
     -> State StdGen Result
-runGA' problem generation bestFoundIn best population
+runGA' problem generation bestFoundIn best history population
     | generation - bestFoundIn' >= stallLimit =
         return $
             Result
@@ -50,19 +51,29 @@ runGA' problem generation bestFoundIn best population
                 , resWeight = weight problem best'
                 , resFoundIn = bestFoundIn'
                 , resGenerations = generation
-                , resHistory = []
+                , resHistory = reverse history'
                 }
     | otherwise = do
         parents <- selection problem repaired
         offspring <- crossover parents
         mutated <- mutation offspring
-        runGA' problem (generation + 1) bestFoundIn' best' mutated
+        runGA' problem (generation + 1) bestFoundIn' best' history' mutated
   where
     repaired = V.map (repair problem) population
+    values = V.map (value problem) repaired
     fittest = V.maximumOn (value problem) repaired
     hasImproved = value problem fittest > value problem best
     best' = if hasImproved then fittest else best
     bestFoundIn' = if hasImproved then generation else bestFoundIn
+    mean = fromIntegral (V.sum values) / fromIntegral (V.length values)
+    history' = stats : history
+        where
+            stats = GenerationStats
+                        { gsGeneration = generation
+                        , gsBest = V.maximum values
+                        , gsMean = mean
+                        , gsBestEver = value problem best'
+                        }
 
 toItems :: Problem -> Chromosome -> [Item]
 toItems problem chromosome =
