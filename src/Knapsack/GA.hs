@@ -112,7 +112,23 @@ selection problem population = V.replicateM (V.length population) spin
         return $ population V.! V.length (V.takeWhile (<= r) wheel)
 
 crossover :: Population -> State StdGen Population
-crossover = return . id -- TODO: implement
+crossover parents = V.fromList <$> crossPairs (V.toList parents)
+  where
+    crossPairs :: [Chromosome] -> State StdGen [Chromosome]
+    crossPairs (mum : dad : rest) = do
+        (child1, child2) <- crossPair mum dad
+        children <- crossPairs rest
+        return $ child1 : child2 : children
+    crossPairs rest = return rest
+    crossPair mum dad = do
+        roll <- state random
+        if roll < crossoverProbability
+            then do
+                point <- state $ randomR (1, U.length mum - 1)
+                let (mumHead, mumTail) = U.splitAt point mum
+                    (dadHead, dadTail) = U.splitAt point dad
+                return (mumHead <> dadTail, dadHead <> mumTail)
+            else return (mum, dad)
 
 mutation :: Population -> State StdGen Population
 mutation = return . id -- TODO: implement
