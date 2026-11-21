@@ -7,7 +7,7 @@ import Data.Ratio ((%))
 import qualified Data.Vector as V
 import Data.Vector.Unboxed ((//))
 import qualified Data.Vector.Unboxed as U
-import System.Random (StdGen, random)
+import System.Random (StdGen, random, randomR)
 
 import Knapsack.Types
 
@@ -100,8 +100,16 @@ repair problem chromosome
     isPacked (i, _) = chromosome U.! i
     byRatio (_, Item _ w v) = (v % w, Down w)
 
+fitness :: Problem -> Chromosome -> Int
+fitness problem chromosome = value problem chromosome + 1
+
 selection :: Problem -> Population -> State StdGen Population
-selection _ population = return population -- TODO: implement
+selection problem population = V.replicateM (V.length population) spin
+  where
+    wheel = V.scanl1 (+) $ V.map (fitness problem) population
+    spin = do
+        r <- state $ randomR (0, V.last wheel - 1)
+        return $ population V.! V.length (V.takeWhile (<= r) wheel)
 
 crossover :: Population -> State StdGen Population
 crossover = return . id -- TODO: implement
