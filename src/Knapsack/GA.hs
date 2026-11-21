@@ -30,8 +30,8 @@ generate problem =
 
 runGA'
     :: Problem
-    -> Int
-    -> Int
+    -> Generation
+    -> Generation
     -> Chromosome
     -> Population
     -> State StdGen Result

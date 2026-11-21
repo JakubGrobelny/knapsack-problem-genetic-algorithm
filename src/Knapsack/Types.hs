@@ -3,6 +3,7 @@
 module Knapsack.Types
     ( Item (..)
     , Problem (..)
+    , Generation
     , GenerationStats (..)
     , Result (..)
     ) where
@@ -23,19 +24,22 @@ data Problem = Problem
     }
     deriving (Show)
 
+type Generation = Int
+
 data GenerationStats = GenerationStats
-    { gsGeneration :: !Int
+    { gsGeneration :: !Generation
     , gsBest :: !Int
     , gsMean :: !Double
     , gsBestEver :: !Int
     }
 
+
 data Result = Result
     { resSelected :: ![Int]
     , resValue :: !Int
     , resWeight :: !Int
-    , resFoundIn :: !Int
-    , resGenerations :: !Int
+    , resFoundIn :: !Generation
+    , resGenerations :: !Generation
     , resHistory :: ![GenerationStats]
     }
 
