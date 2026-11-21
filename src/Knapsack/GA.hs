@@ -1,7 +1,11 @@
 module Knapsack.GA (runGA) where
 
 import Control.Monad.State.Strict (State, evalState, state)
+import Data.List (minimumBy)
+import Data.Ord (Down (..), comparing)
+import Data.Ratio ((%))
 import qualified Data.Vector as V
+import Data.Vector.Unboxed ((//))
 import qualified Data.Vector.Unboxed as U
 import System.Random (StdGen, random)
 
@@ -87,7 +91,14 @@ weight :: Problem -> Chromosome -> Int
 weight problem = sum . map itemWeight . toItems problem
 
 repair :: Problem -> Chromosome -> Chromosome
-repair _ chromosome = chromosome -- TODO: implement
+repair problem chromosome
+    | weight problem chromosome <= problemMaxWeight problem = chromosome
+    | otherwise = repair problem $ chromosome // [(worst, False)]
+  where
+    worst = fst $ minimumBy (comparing byRatio) packed
+    packed = filter isPacked $ zip [0 ..] $ problemItems problem
+    isPacked (i, _) = chromosome U.! i
+    byRatio (_, Item _ w v) = (v % w, Down w)
 
 selection :: Problem -> Population -> State StdGen Population
 selection _ population = return population -- TODO: implement
