@@ -131,4 +131,13 @@ crossover parents = V.fromList <$> crossPairs (V.toList parents)
             else return (mum, dad)
 
 mutation :: Population -> State StdGen Population
-mutation = return . id -- TODO: implement
+mutation = V.mapM mutate
+  where
+    mutate :: Chromosome -> State StdGen Chromosome
+    mutate chromosome = do
+        roll <- state random
+        if roll < mutationProbability
+            then do
+                i <- state $ randomR (0, U.length chromosome - 1)
+                return $ chromosome // [(i, not $ chromosome U.! i)]
+            else return chromosome
