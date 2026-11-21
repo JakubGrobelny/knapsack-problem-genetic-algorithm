@@ -33,7 +33,6 @@ data GenerationStats = GenerationStats
     , gsBestEver :: !Int
     }
 
-
 data Result = Result
     { resSelected :: ![Int]
     , resValue :: !Int
@@ -48,7 +47,7 @@ instance FromJSON Item where
         name <- o .:? "name"
         weight <- o .: "weight"
         value <- o .: "value"
-        when (weight < 0) $ fail "item weight must not be negative"
+        when (weight <= 0) $ fail "item weight must be positive"
         when (value < 0) $ fail "item value must not be negative"
         return $ Item {itemName = name, itemWeight = weight, itemValue = value}
 
