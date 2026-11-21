@@ -3,7 +3,6 @@
 module Knapsack.Types
     ( Item (..)
     , Problem (..)
-    , StopReason (..)
     , GenerationStats (..)
     , Result (..)
     ) where
@@ -24,8 +23,6 @@ data Problem = Problem
     }
     deriving (Show)
 
-data StopReason = GenerationLimit | Stagnation
-
 data GenerationStats = GenerationStats
     { gsGeneration :: !Int
     , gsBest :: !Int
@@ -39,7 +36,6 @@ data Result = Result
     , resWeight :: !Int
     , resFoundIn :: !Int
     , resGenerations :: !Int
-    , resStopReason :: !StopReason
     , resHistory :: ![GenerationStats]
     }
 

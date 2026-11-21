@@ -60,7 +60,7 @@ printHistory history = do
 printResult :: Int -> Problem -> Result -> IO ()
 printResult seed problem result = do
     printf "Seed: %d\n" seed
-    printf "Generations: %d (%s)\n" (resGenerations result) stopReason
+    printf "Generations: %d\n" $ resGenerations result
     printf "Best found in generation: %d\n\n" $ resFoundIn result
     printf "%4s  %-20s %8s %8s\n" "#" "Name" "Weight" "Value"
     forM_ (resSelected result) $ \i -> do
@@ -71,10 +71,6 @@ printResult seed problem result = do
     printf "\nTotal value: %d\n" $ resValue result
     printf "Total weight: %d / %d\n" (resWeight result) $
         problemMaxWeight problem
-  where
-    stopReason = case resStopReason result of
-        GenerationLimit -> "generation limit reached"
-        Stagnation -> "no improvement"
 
 main :: IO ()
 main = do
