@@ -67,13 +67,14 @@ runGA' problem generation bestFoundIn best history population
     bestFoundIn' = if hasImproved then generation else bestFoundIn
     mean = fromIntegral (V.sum values) / fromIntegral (V.length values)
     history' = stats : history
-        where
-            stats = GenerationStats
-                        { gsGeneration = generation
-                        , gsBest = V.maximum values
-                        , gsMean = mean
-                        , gsBestEver = value problem best'
-                        }
+      where
+        stats =
+            GenerationStats
+                { gsGeneration = generation
+                , gsBest = V.maximum values
+                , gsMean = mean
+                , gsBestEver = value problem best'
+                }
 
 toItems :: Problem -> Chromosome -> [Item]
 toItems problem chromosome =
