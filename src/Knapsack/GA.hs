@@ -14,8 +14,13 @@ type Population = V.Vector Chromosome
 populationSize :: Int
 populationSize = 100
 
+stallLimit :: Int
+stallLimit = 200
+
 runGA :: Problem -> StdGen -> Result
-runGA problem = evalState $ generate problem >>= runGA' problem
+runGA problem = evalState $ generate problem >>= runGA' problem 0 0 empty
+  where
+    empty = U.replicate (length $ problemItems problem) False
 
 generate :: Problem -> State StdGen Population
 generate problem =
@@ -23,13 +28,45 @@ generate problem =
         U.replicateM (length $ problemItems problem) $
             state random
 
-runGA' :: Problem -> Population -> State StdGen Result
-runGA' problem population = do
-    let repaired = V.map (repair problem) population
-    parents <- selection problem repaired
-    offspring <- crossover parents
-    mutated <- mutation offspring
-    runGA' problem mutated
+runGA'
+    :: Problem
+    -> Int
+    -> Int
+    -> Chromosome
+    -> Population
+    -> State StdGen Result
+runGA' problem generation bestFoundIn best population
+    | generation - bestFoundIn' >= stallLimit =
+        return $
+            Result
+                { resSelected = U.toList $ U.findIndices id best'
+                , resValue = value problem best'
+                , resWeight = weight problem best'
+                , resFoundIn = bestFoundIn'
+                , resGenerations = generation
+                , resHistory = []
+                }
+    | otherwise = do
+        parents <- selection problem repaired
+        offspring <- crossover parents
+        mutated <- mutation offspring
+        runGA' problem (generation + 1) bestFoundIn' best' mutated
+  where
+    repaired = V.map (repair problem) population
+    fittest = V.maximumOn (value problem) repaired
+    hasImproved = value problem fittest > value problem best
+    best' = if hasImproved then fittest else best
+    bestFoundIn' = if hasImproved then generation else bestFoundIn
+
+toItems :: Problem -> Chromosome -> [Item]
+toItems problem chromosome =
+    [item | (True, item) <- zip (U.toList chromosome) $ problemItems problem]
+
+value :: Problem -> Chromosome -> Int
+value problem = sum . map itemValue . toItems problem
+
+weight :: Problem -> Chromosome -> Int
+weight problem = sum . map itemWeight . toItems problem
 
 repair :: Problem -> Chromosome -> Chromosome
 repair _ chromosome = chromosome -- TODO: implement
