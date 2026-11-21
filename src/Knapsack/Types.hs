@@ -56,4 +56,5 @@ instance FromJSON Problem where
         maxWeight <- o .: "maxWeight"
         items <- o .: "items"
         when (maxWeight < 0) $ fail "maxWeight must not be negative"
+        when (null items) $ fail "items must not be empty"
         return $ Problem maxWeight items
