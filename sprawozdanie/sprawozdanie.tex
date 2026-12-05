@@ -270,7 +270,85 @@ W implementacji krzyżowanie realizuje funkcja \texttt{crossover}.
 
 \subsection{Mutacja}
 
+Każdy osobnik po etapie krzyżowania jest poddawany mutacji z prawdopodobieństwem
+$p_m = 0,2$. Mutacja polega na wylosowaniu z rozkładem jednostajnym jednego genu
+$i \in \{1, 2, \dots, n\}$ i zmianie jego wartości na przeciwną:
+\[
+  x' = (x_1, \dots, x_{i-1}, 1 - x_i, x_{i+1}, \dots, x_n).
+\]
+Zmiana genu z 0 na 1 oznacza dodanie przedmiotu do plecaka, a z 1 na 0 -- jego
+usunięcie. Przykładowo, mutacja genu $i = 2$ osobnika $(1, 0, 1, 1, 0)$ daje
+osobnika $(1, 1, 1, 1, 0)$, czyli do plecaka zostaje dodany przedmiot 2.
+
+Prawdopodobieństwo mutacji dotyczy całego osobnika, a nie pojedynczego genu.
+W każdym pokoleniu mutowanych jest średnio 20 ze 100 osobników, a każdy z nich
+ma zmieniony dokładnie jeden gen. Prawdopodobieństwo zmiany konkretnego genu
+wynosi więc $p_m / n$.
+
+Mutacja pozwala przywrócić wartości genów, które zanikły w populacji.
+Krzyżowanie nie może ich odtworzyć, ponieważ każdy gen potomka pochodzi z tej
+samej pozycji u jednego z rodziców. W szczególności dla $n = 1$, gdy krzyżowanie
+nie jest wykonywane, mutacja jest jedynym źródłem zmienności.
+
+Podobnie jak po krzyżowaniu, osobnik po mutacji może przekraczać dopuszczalną
+wagę i jest wtedy naprawiany na początku kolejnego pokolenia.
+
+W implementacji mutację realizuje funkcja \texttt{mutation}.
+
 \subsection{Naprawa osobników przekraczających dopuszczalną wagę}
+
+Osobniki, których waga przekracza dopuszczalną, nie są usuwane z populacji,
+lecz naprawiane. Na początku każdego pokolenia, przed oceną, naprawa jest
+stosowana do wszystkich osobników. Osobniki dopuszczalne pozostają bez zmian,
+a pozostałe są zastępowane w populacji swoją naprawioną wersją, która bierze
+udział w selekcji i jest przekazywana potomkom.
+
+Naprawa polega na usuwaniu z plecaka kolejnych przedmiotów, dopóki
+$w(x) > W_{\max}$. W każdym kroku spośród przedmiotów znajdujących się
+w plecaku usuwany jest ten o najmniejszym stosunku wartości do wagi
+$v_i / w_i$. Jest to przedmiot, który wnosi najmniej wartości na jednostkę zajmowanej wagi,
+więc jego usunięcie zwalnia miejsce najmniejszym kosztem na jednostkę zwolnionej
+wagi. Przy równym stosunku usuwany jest przedmiot cięższy, ponieważ zwalnia
+więcej miejsca, a przy pełnej równości -- przedmiot o najmniejszym numerze.
+
+Procedura zawsze się kończy. Każdy krok usuwa jeden przedmiot, a pusty plecak
+ma wagę $0 \le W_{\max}$. Jeżeli waga przekracza $W_{\max}$, w plecaku znajduje
+się co najmniej jeden przedmiot, więc zawsze jest co usunąć.
+
+Przykładowo, niech $W_{\max} = 8$, a przedmioty będą takie jak
+w tabeli~\ref{tab:naprawa}. Osobnik $x = (1, 1, 1, 1)$ ma wagę 14. W pierwszym
+kroku usuwany jest przedmiot 2 o najmniejszym stosunku $v_i / w_i = 1$, co daje
+osobnika $(1, 0, 1, 1)$ o wadze 9. Waga nadal przekracza $W_{\max}$, więc
+w drugim kroku usuwany jest przedmiot 3 o stosunku 2. Naprawiony osobnik
+$(1, 0, 0, 1)$ ma wagę 6 i wartość 20.
+
+\begin{table}[H]
+  \centering
+  \begin{tabular}{cccc}
+    \toprule
+    Przedmiot $i$ & $w_i$ & $v_i$ & $v_i / w_i$ \\
+    \midrule
+    1 & 4 & 12 & 3 \\
+    2 & 5 & 5  & 1 \\
+    3 & 3 & 6  & 2 \\
+    4 & 2 & 8  & 4 \\
+    \bottomrule
+  \end{tabular}
+  \caption{Przedmioty w przykładzie naprawy}
+  \label{tab:naprawa}
+\end{table}
+
+Dzięki naprawie populacja zawsze liczy $N$ osobników i składa się wyłącznie
+z rozwiązań dopuszczalnych, a funkcja przystosowania nie wymaga kary za
+przekroczenie wagi. Usuwanie osobników niedopuszczalnych zmniejszałoby
+populację albo wymagało losowania nowych osobników, a przy małej dopuszczalnej
+wadze większość losowo utworzonych osobników byłaby niedopuszczalna. Naprawa
+jest heurystyką zachłanną, więc nie gwarantuje, że utracona wartość jest
+najmniejsza możliwa.
+
+W implementacji naprawę realizuje funkcja \texttt{repair}. Stosunki
+$v_i / w_i$ są porównywane jako liczby wymierne (moduł \texttt{Data.Ratio}),
+więc porównanie jest dokładne, bez błędów zaokrągleń.
 
 \subsection{Warunek zatrzymania}
 
