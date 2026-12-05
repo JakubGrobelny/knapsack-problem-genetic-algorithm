@@ -48,7 +48,7 @@
 \newcommand{\tytul}{Rozwiązywanie problemu plecakowego\\za pomocą algorytmu genetycznego}
 \newcommand{\autor}{Jakub Grobelny (57507)}
 \newcommand{\przedmiot}{Algorytmy genetyczne i sztuczne sieci neuronowe}
-\newcommand{\prowadzacy}{dr hab. inż Katarzyna Pentoś}
+\newcommand{\prowadzacy}{dr hab. inż. Katarzyna Pentoś}
 \newcommand{\uczelnia}{Uniwersytet DSW Ideis}
 
 \usepackage{hyperref}
@@ -105,7 +105,63 @@ przedmioty wybrane do plecaka, ich łączną wartość oraz wagę plecaka.
 
 \section{Algorytm genetyczny}
 
+Zaimplementowano podstawowy algorytm genetyczny: osobniki są kodowane binarnie,
+rodzice są wybierani metodą koła ruletki, a nowe pokolenie powstaje w wyniku
+krzyżowania jednopunktowego i mutacji, po czym w całości zastępuje poprzednie.
+Populacja liczy 100 osobników. Działanie algorytmu przebiega następująco:
+\begin{enumerate}
+  \item Utworzenie populacji początkowej -- każdy gen każdego osobnika jest
+    losowany niezależnie i z prawdopodobieństwem $\frac{1}{2}$ przyjmuje
+    wartość 1 lub 0.
+  \item Naprawa osobników, których waga przekracza dopuszczalną.
+  \item Ocena osobników i aktualizacja najlepszego dotychczas znalezionego
+    rozwiązania.
+  \item Sprawdzenie warunku zatrzymania -- jeżeli jest spełniony, algorytm
+    zwraca najlepsze znalezione rozwiązanie i kończy działanie.
+  \item Selekcja rodziców metodą koła ruletki.
+  \item Krzyżowanie rodziców parami.
+  \item Mutacja potomków.
+  \item Zastąpienie populacji potomkami i powrót do kroku 2.
+\end{enumerate}
+Najlepsze znalezione rozwiązanie jest zapamiętywane poza populacją, dlatego nie
+zostaje utracone, nawet jeśli w kolejnych pokoleniach nie przetrwa żaden osobnik
+o takiej wartości. Poszczególne elementy algorytmu opisano w kolejnych
+podrozdziałach.
+
 \subsection{Reprezentacja osobnika}
+
+Rozważmy $n$ przedmiotów, gdzie przedmiot $i$ ma wagę $w_i$ i wartość $v_i$,
+oraz plecak o maksymalnej dopuszczalnej wadze $W_{\max}$. Wagi i wartości są
+liczbami całkowitymi, przy czym wagi są dodatnie, a wartości nieujemne.
+
+Osobnik jest reprezentowany przez chromosom binarny o długości $n$:
+\[
+  x = (x_1, x_2, \dots, x_n), \qquad x_i \in \{0, 1\},
+\]
+gdzie $x_i = 1$ oznacza, że przedmiot $i$ znajduje się w plecaku, a $x_i = 0$,
+że go w nim nie ma. Kolejność genów odpowiada kolejności przedmiotów w danych
+wejściowych. Przykładowo, dla pięciu przedmiotów chromosom $(1, 0, 1, 1, 0)$
+oznacza plecak zawierający przedmioty 1, 3 i 4.
+
+Wartość i wagę osobnika $x$ definiuje się jako
+\[
+  v(x) = \sum_{i=1}^{n} v_i x_i, \qquad w(x) = \sum_{i=1}^{n} w_i x_i.
+\]
+Problem plecakowy można wówczas zapisać jako
+\begin{align*}
+  \text{maksymalizuj}\quad & v(x) \\
+  \text{przy ograniczeniu}\quad & w(x) \le W_{\max}, \\
+  & x \in \{0, 1\}^n.
+\end{align*}
+
+Każdy chromosom odpowiada dokładnie jednemu podzbiorowi przedmiotów, więc
+przestrzeń poszukiwań liczy $2^n$ elementów. Nie każdy chromosom jest jednak
+rozwiązaniem dopuszczalnym, ponieważ jego waga może przekraczać $W_{\max}$.
+Sposób postępowania z takimi osobnikami opisano w dalszej części rozdziału.
+
+W implementacji chromosom jest wektorem wartości logicznych (typ
+\texttt{Vector Bool} z modułu \texttt{Data.Vector.Unboxed}), w którym wartość
+\texttt{True} odpowiada genowi równemu 1.
 
 \subsection{Funkcja przystosowania}
 
