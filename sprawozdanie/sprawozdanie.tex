@@ -389,6 +389,126 @@ zatrzymania jest sprawdzany w funkcji \texttt{runGA\textquotesingle}.
 
 \section{Działanie aplikacji}
 
+\subsection{Format danych wejściowych}
+
+Opis problemu jest wczytywany z pliku w formacie JSON. Plik zawiera maksymalną
+wagę plecaka (pole \texttt{maxWeight}) oraz listę przedmiotów (pole
+\texttt{items}). Każdy przedmiot ma wagę (\texttt{weight}), wartość
+(\texttt{value}) i opcjonalnie nazwę (\texttt{name}). Poniżej przedstawiono
+początek pliku \texttt{camping.json}:
+\begin{lstlisting}[language={}, numbers=none]
+{
+  "maxWeight": 25,
+  "items": [
+    { "name": "tent", "weight": 11, "value": 30 },
+    { "name": "sleeping bag", "weight": 4, "value": 20 },
+    { "name": "stove", "weight": 3, "value": 12 },
+    ...
+  ]
+}
+\end{lstlisting}
+
+Program sprawdza poprawność danych: lista przedmiotów nie może być pusta, wagi
+przedmiotów muszą być dodatnie, a wartości przedmiotów i maksymalna waga plecaka
+-- nieujemne. Przedmioty bez nazwy są wyświetlane jako \texttt{item 1},
+\texttt{item 2} itd., zgodnie z ich numerem.
+
+\subsection{Uruchomienie programu}
+
+Program uruchamia się z wiersza poleceń:
+\begin{lstlisting}[language={}, numbers=none]
+stack run -- INPUT [--seed N] [--verbose]
+\end{lstlisting}
+gdzie \texttt{INPUT} jest ścieżką do pliku z opisem problemu. Opcja
+\texttt{-{}-seed} pozwala ustawić ziarno generatora liczb losowych, a opcja
+\texttt{-{}-verbose} powoduje wypisanie statystyk każdego pokolenia
+(rys.~\ref{fig:help}). Jeżeli ziarno nie zostanie podane, program losuje je
+i wypisuje razem z wynikiem, dzięki czemu każde uruchomienie można powtórzyć.
+Wszystkie przedstawione dalej zrzuty ekranu wykonano dla ziarna 1.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.79\textwidth]{s1}
+  \caption{Opcje programu wyświetlane po uruchomieniu z opcją \texttt{-{}-help}}
+  \label{fig:help}
+\end{figure}
+
+\subsection{Przykładowe wyniki}
+
+Program wypisuje ziarno, numer ostatniego pokolenia i numer pokolenia, w którym
+znaleziono najlepsze rozwiązanie, a następnie tabelę przedmiotów wybranych do
+plecaka z ich numerami, nazwami, wagami i wartościami. Na końcu podawane są
+łączna wartość wybranych przedmiotów oraz waga plecaka wraz z maksymalną
+dopuszczalną wagą.
+
+Rysunek~\ref{fig:camping} przedstawia wynik dla zestawu \texttt{camping.json},
+zawierającego 12 przedmiotów i plecak o maksymalnej wadze 25. Program wybrał
+10 przedmiotów o łącznej wartości 116 i wadze 25, wykorzystując całą pojemność
+plecaka. Najlepsze rozwiązanie znaleziono w pokoleniu 50, a ponieważ w ciągu
+kolejnych 200 pokoleń nie zostało ono poprawione, algorytm zakończył działanie
+w pokoleniu 250.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.77\textwidth]{s2}
+  \caption{Wynik działania programu dla zestawu \texttt{camping.json}}
+  \label{fig:camping}
+\end{figure}
+
+Rysunki~\ref{fig:heist} i~\ref{fig:mars} przedstawiają wyniki dla większych
+zestawów danych. Dla zestawu \texttt{heist.json} (20 przedmiotów, maksymalna
+waga 35) program wybrał 12 przedmiotów o łącznej wartości 2825 i wadze 34. Dla
+zestawu \texttt{mars-mission.json} (30 przedmiotów, maksymalna waga 600) wybrał
+17 przedmiotów o łącznej wartości 855 i wadze 598. Najlepsze rozwiązania
+znaleziono odpowiednio w pokoleniach 108 i 25.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.75\textwidth]{s3}
+  \caption{Wynik działania programu dla zestawu \texttt{heist.json}}
+  \label{fig:heist}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.84\textwidth]{s4}
+  \caption{Wynik działania programu dla zestawu \texttt{mars-mission.json}}
+  \label{fig:mars}
+\end{figure}
+
+Rysunek~\ref{fig:verbose} przedstawia statystyki pierwszych pokoleń dla zestawu
+\texttt{camping.json}, wypisane dzięki opcji \texttt{-{}-verbose}. Kolejne
+kolumny zawierają numer pokolenia, wartość najlepszego osobnika w populacji,
+średnią wartość osobników oraz wartość najlepszego dotychczas znalezionego
+rozwiązania. Średnia wartość rośnie z 78,72 w pokoleniu 0 do 93,23
+w pokoleniu 18, co pokazuje, że populacja stopniowo się poprawia. W pokoleniu 1
+najlepszy osobnik w populacji ma wartość 103, mniejszą niż w pokoleniu 0, ale
+najlepsze znalezione rozwiązanie pozostaje równe 113, ponieważ jest ono
+zapamiętywane poza populacją. Wartość 116 zostaje osiągnięta dopiero
+w pokoleniu 50, poza zakresem zrzutu.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{s5}
+  \caption{Statystyki pierwszych pokoleń dla zestawu \texttt{camping.json}}
+  \label{fig:verbose}
+\end{figure}
+
+Rysunek~\ref{fig:empty} przedstawia reakcję programu na niepoprawne dane
+wejściowe. Plik \texttt{empty.json} zawiera pustą listę przedmiotów, więc
+program wypisuje komunikat o błędzie i kończy działanie bez uruchamiania
+algorytmu.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.64\textwidth]{s6}
+  \caption{Komunikat o błędzie dla pliku z pustą listą przedmiotów}
+  \label{fig:empty}
+\end{figure}
+
 \section{Podsumowanie}
+
+Kod źródłowy aplikacji jest dostępny w repozytorium GitHub pod adresem:
+\url{github.com/JakubGrobelny/knapsack-problem-genetic-algorithm}.
 
 \end{document}
