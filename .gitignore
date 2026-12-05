@@ -1,2 +1,22 @@
 .stack-work/
 *~
+
+# LaTeX
+*.aux
+*.log
+*.toc
+*.out
+*.lof
+*.lot
+*.lol
+*.loa
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.synctex(busy)
+*.bbl
+*.blg
+*.bcf
+*.run.xml
+*.dvi
+*.xdv

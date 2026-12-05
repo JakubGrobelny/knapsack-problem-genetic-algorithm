@@ -1,0 +1,114 @@
+\documentclass[a4paper,11pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[polish]{babel}
+\usepackage{csquotes}
+\usepackage{indentfirst}
+
+\usepackage[margin=2.5cm]{geometry}
+
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{icomma}
+
+\theoremstyle{definition}
+\newtheorem{definicja}{Definicja}
+
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{subcaption}
+\graphicspath{{figures/}}
+
+\usepackage{xcolor}
+\usepackage{listings}
+\renewcommand{\lstlistlistingname}{Spis listingów}
+\lstset{
+  language=Haskell,
+  basicstyle=\ttfamily\small,
+  keywordstyle=\color{blue!70!black}\bfseries,
+  commentstyle=\color{gray}\itshape,
+  stringstyle=\color{green!50!black},
+  numbers=left,
+  numberstyle=\tiny\color{gray},
+  frame=single,
+  breaklines=true,
+  columns=fullflexible,
+  keepspaces=true,
+  showstringspaces=false,
+  literate=
+    {ą}{{\k{a}}}1 {ć}{{\'c}}1 {ę}{{\k{e}}}1 {ł}{{\l{}}}1 {ń}{{\'n}}1
+    {ó}{{\'o}}1 {ś}{{\'s}}1 {ź}{{\'z}}1 {ż}{{\.z}}1
+    {Ą}{{\k{A}}}1 {Ć}{{\'C}}1 {Ę}{{\k{E}}}1 {Ł}{{\L{}}}1 {Ń}{{\'N}}1
+    {Ó}{{\'O}}1 {Ś}{{\'S}}1 {Ź}{{\'Z}}1 {Ż}{{\.Z}}1
+}
+
+\newcommand{\tytul}{Rozwiązywanie problemu plecakowego\\za pomocą algorytmu genetycznego}
+\newcommand{\autor}{Jakub Grobelny (57507)}
+\newcommand{\przedmiot}{Algorytmy genetyczne i sztuczne sieci neuronowe}
+\newcommand{\prowadzacy}{dr hab. inż Katarzyna Pentoś}
+\newcommand{\uczelnia}{Uniwersytet DSW Ideis}
+
+\usepackage{hyperref}
+\hypersetup{
+  hidelinks,
+  pdftitle={Rozwiązywanie problemu plecakowego za pomocą algorytmu genetycznego},
+  pdfauthor={\autor},
+}
+
+\begin{document}
+
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+  \centering
+  {\large \uczelnia\par}
+  \vspace{1cm}
+  {\large \przedmiot\par}
+  \vfill
+  {\LARGE\bfseries \tytul\par}
+  \vspace{1cm}
+  {\Large Sprawozdanie\par}
+  \vfill
+  \begin{flushright}
+    \begin{tabular}{@{}l@{}}
+      \textbf{Autor:} \autor \\[0.3em]
+      \textbf{Prowadzący:} \prowadzacy
+    \end{tabular}
+  \end{flushright}
+  \vspace{1cm}
+  {\today\par}
+\end{titlepage}
+\hypersetup{pageanchor=true}
+
+\tableofcontents
+\newpage
+
+\section{Wstęp}
+
+\section{Opis problemu}
+
+\section{Algorytm genetyczny}
+
+\subsection{Reprezentacja osobnika}
+
+\subsection{Funkcja przystosowania}
+
+\subsection{Selekcja}
+
+\subsection{Krzyżowanie}
+
+\subsection{Mutacja}
+
+\section{Implementacja}
+
+\section{Eksperymenty}
+
+\subsection{Dane testowe}
+
+\subsection{Wyniki}
+
+\section{Wnioski}
+
+\end{document}
