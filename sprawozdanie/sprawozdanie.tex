@@ -352,6 +352,41 @@ więc porównanie jest dokładne, bez błędów zaokrągleń.
 
 \subsection{Warunek zatrzymania}
 
+Algorytm kończy działanie, gdy przez $L = 200$ kolejnych pokoleń nie poprawi się
+najlepsze znalezione rozwiązanie. Jeżeli $g^*$ jest numerem pokolenia, w którym
+znaleziono aktualnie najlepsze rozwiązanie, algorytm zatrzymuje się w pokoleniu
+$g$ spełniającym
+\[
+  g - g^* \ge L.
+\]
+Pokolenia są numerowane od 0, a populacja początkowa to pokolenie 0.
+Przykładowo, jeśli najlepsze rozwiązanie znaleziono w pokoleniu 50 i później nie
+zostało ono poprawione, algorytm kończy działanie w pokoleniu 250.
+
+Za poprawę uznaje się wyłącznie znalezienie osobnika o wartości $v(x)$ większej
+od dotychczas najlepszej. Osobnik o takiej samej wartości nie przedłuża działania
+algorytmu. Na początku za najlepsze rozwiązanie przyjmowany jest pusty plecak
+o wartości 0. Jeżeli żaden przedmiot nie mieści się w plecaku, wartość ta nigdy
+się nie poprawia i algorytm kończy działanie w pokoleniu 200, zwracając pusty
+plecak.
+
+Algorytm zawsze się kończy. Wartości przedmiotów są liczbami całkowitymi, więc
+każda poprawa zwiększa najlepszą wartość co najmniej o 1, a wartość ta nie może
+przekroczyć sumy wartości wszystkich przedmiotów. Najlepsze rozwiązanie może się
+więc poprawić tylko skończenie wiele razy.
+
+Warunek ten dopasowuje liczbę pokoleń do przebiegu obliczeń: algorytm działa tak
+długo, jak długo znajduje coraz lepsze rozwiązania, i kończy się, gdy przestaje
+robić postępy. Zatrzymanie nie oznacza jednak, że znalezione rozwiązanie jest
+optymalne, ponieważ populacja może utknąć w optimum lokalnym.
+
+Po zakończeniu program wypisuje, oprócz najlepszego rozwiązania, numer
+ostatniego pokolenia oraz numer pokolenia, w którym znaleziono najlepsze
+rozwiązanie.
+
+W implementacji limit $L$ określa stała \texttt{stallLimit}, a warunek
+zatrzymania jest sprawdzany w funkcji \texttt{runGA\textquotesingle}.
+
 \section{Działanie aplikacji}
 
 \section{Podsumowanie}
