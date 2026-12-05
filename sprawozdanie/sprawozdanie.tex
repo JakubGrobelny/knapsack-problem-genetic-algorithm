@@ -87,7 +87,21 @@
 
 \section{Wstęp}
 
-\section{Opis problemu}
+Celem zadania było zaimplementowanie podstawowego algorytmu genetycznego
+rozwiązującego dyskretny problem plecakowy. Dany jest zbiór przedmiotów, z których
+każdy ma określoną wartość i wagę, oraz maksymalna dopuszczalna waga plecaka.
+Należy wybrać taki podzbiór przedmiotów, którego łączna wartość jest możliwie
+największa, a łączna waga nie przekracza pojemności plecaka.
+
+Problem plecakowy jest NP-trudny. Dla $n$ przedmiotów istnieje $2^n$ możliwych
+podzbiorów, więc przegląd wszystkich rozwiązań szybko staje się niepraktyczny.
+Algorytmy genetyczne pozwalają w rozsądnym czasie znaleźć dobre rozwiązanie, choć
+nie gwarantują, że będzie ono optymalne.
+
+Aplikację napisano w języku Haskell. Program uruchamia się z wiersza poleceń
+i wczytuje opis problemu z pliku JSON zawierającego maksymalną wagę plecaka oraz
+listę przedmiotów z ich wagami i wartościami. Jako wynik program wypisuje
+przedmioty wybrane do plecaka, ich łączną wartość oraz wagę plecaka.
 
 \section{Algorytm genetyczny}
 
@@ -101,14 +115,12 @@
 
 \subsection{Mutacja}
 
-\section{Implementacja}
+\subsection{Naprawa osobników przekraczających dopuszczalną wagę}
 
-\section{Eksperymenty}
+\subsection{Warunek zatrzymania}
 
-\subsection{Dane testowe}
+\section{Działanie aplikacji}
 
-\subsection{Wyniki}
-
-\section{Wnioski}
+\section{Podsumowanie}
 
 \end{document}
