@@ -165,6 +165,27 @@ W implementacji chromosom jest wektorem wartości logicznych (typ
 
 \subsection{Funkcja przystosowania}
 
+Przystosowanie osobnika $x$ określa funkcja
+\[
+  F(x) = v(x) + 1.
+\]
+Przystosowanie jest obliczane po naprawie, więc oceniane osobniki zawsze
+spełniają ograniczenie $w(x) \le W_{\max}$. Dzięki temu funkcja przystosowania
+nie musi zawierać kary za przekroczenie dopuszczalnej wagi.
+
+Składnik $+1$ wynika z zastosowania selekcji metodą koła ruletki, w której
+prawdopodobieństwo wyboru osobnika jest proporcjonalne do jego przystosowania,
+a suma przystosowań w populacji musi być dodatnia. Gdyby przystosowaniem była
+sama wartość $v(x)$, warunek ten nie byłby spełniony, gdy wszystkie osobniki mają
+zerową wartość -- na przykład wtedy, gdy żaden przedmiot nie mieści się
+w plecaku i po naprawie wszystkie plecaki są puste. Ponieważ wartości
+przedmiotów są nieujemne, $F(x) \ge 1$ dla każdego osobnika, więc również
+osobniki o zerowej wartości mają niewielką, ale niezerową szansę na wybór. Gdy
+wartości osobników są znacznie większe od 1, przesunięcie tylko nieznacznie
+zmienia prawdopodobieństwa wyboru.
+
+W implementacji przystosowanie oblicza funkcja \texttt{fitness}.
+
 \subsection{Selekcja}
 
 \subsection{Krzyżowanie}
