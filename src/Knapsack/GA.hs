@@ -120,15 +120,17 @@ crossover parents = V.fromList <$> crossPairs (V.toList parents)
         children <- crossPairs rest
         return $ child1 : child2 : children
     crossPairs rest = return rest
-    crossPair mum dad = do
-        roll <- state random
-        if roll < crossoverProbability
-            then do
-                point <- state $ randomR (1, U.length mum - 1)
-                let (mumHead, mumTail) = U.splitAt point mum
-                    (dadHead, dadTail) = U.splitAt point dad
-                return (mumHead <> dadTail, dadHead <> mumTail)
-            else return (mum, dad)
+    crossPair mum dad
+        | U.length mum < 2 = return (mum, dad)
+        | otherwise = do
+            roll <- state random
+            if roll < crossoverProbability
+                then do
+                    point <- state $ randomR (1, U.length mum - 1)
+                    let (mumHead, mumTail) = U.splitAt point mum
+                        (dadHead, dadTail) = U.splitAt point dad
+                    return (mumHead <> dadTail, dadHead <> mumTail)
+                else return (mum, dad)
 
 mutation :: Population -> State StdGen Population
 mutation = V.mapM mutate

@@ -234,6 +234,40 @@ W implementacji selekcję realizuje funkcja \texttt{selection}.
 
 \subsection{Krzyżowanie}
 
+Wybrani rodzice są łączeni w pary w kolejności, w jakiej zostali wylosowani:
+pierwszy z drugim, trzeci z czwartym itd. Ponieważ kolejne losowania w selekcji
+są niezależne, pary są w praktyce dobierane losowo. Z $N = 100$ rodziców powstaje
+50 par.
+
+Każda para jest krzyżowana z prawdopodobieństwem $p_c = 0,8$. W przeciwnym razie
+obaj rodzice przechodzą do kolejnego etapu bez zmian. Średnio krzyżowanych jest
+więc 40 z 50 par.
+
+Zastosowano krzyżowanie jednopunktowe. Dla rodziców $a = (a_1, \dots, a_n)$
+i $b = (b_1, \dots, b_n)$ losowany jest z rozkładem jednostajnym punkt
+przecięcia $c \in \{1, 2, \dots, n - 1\}$, a potomkowie powstają przez zamianę
+fragmentów chromosomów leżących za tym punktem:
+\begin{align*}
+  y &= (a_1, \dots, a_c, b_{c+1}, \dots, b_n), \\
+  z &= (b_1, \dots, b_c, a_{c+1}, \dots, a_n).
+\end{align*}
+Dzięki temu, że punkt przecięcia leży między 1 a $n - 1$, każdy potomek
+dziedziczy co najmniej jeden gen po każdym z rodziców. Przykładowo, dla $n = 5$
+i $c = 2$ rodzice $a$ i $b$ dają potomków $y$ i $z$:
+\[
+  \begin{aligned}
+    a &= (1, 0 \mid 1, 1, 0), &\qquad y &= (1, 0 \mid 1, 0, 1), \\
+    b &= (0, 1 \mid 1, 0, 1), &\qquad z &= (0, 1 \mid 1, 1, 0).
+  \end{aligned}
+\]
+Dla $n = 1$ punkt przecięcia nie istnieje, dlatego krzyżowanie nie jest
+wykonywane.
+
+Potomkowie mogą przekraczać dopuszczalną wagę, nawet jeśli żaden z rodziców jej
+nie przekraczał. Takie osobniki są naprawiane na początku kolejnego pokolenia.
+
+W implementacji krzyżowanie realizuje funkcja \texttt{crossover}.
+
 \subsection{Mutacja}
 
 \subsection{Naprawa osobników przekraczających dopuszczalną wagę}
