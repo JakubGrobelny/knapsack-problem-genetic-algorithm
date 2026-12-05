@@ -508,6 +508,21 @@ algorytmu.
 
 \section{Podsumowanie}
 
+W ramach zadania zaimplementowano w języku Haskell podstawowy algorytm
+genetyczny rozwiązujący dyskretny problem plecakowy. Aplikacja wczytuje z pliku
+JSON dowolną liczbę przedmiotów opisanych wagą i wartością oraz maksymalną wagę
+plecaka, a jako wynik zwraca listę wybranych przedmiotów, ich łączną wartość
+i wagę plecaka. Osobniki przekraczające dopuszczalną wagę są naprawiane przez
+usuwanie przedmiotów o najmniejszym stosunku wartości do wagi, a algorytm kończy
+działanie po 200 kolejnych pokoleniach bez poprawy najlepszego rozwiązania.
+
+W przedstawionych uruchomieniach dla zestawów danych liczących od 12 do 30
+przedmiotów algorytm znalazł rozwiązania wykorzystujące całą lub prawie całą
+dopuszczalną wagę plecaka, a najlepsze rozwiązanie pojawiało się najpóźniej
+w pokoleniu 108. Ze względu na losowy charakter algorytmu nie ma gwarancji, że
+znalezione rozwiązanie jest optymalne, jednak podanie ziarna generatora pozwala
+powtórzyć każde uruchomienie.
+
 Kod źródłowy aplikacji jest dostępny w repozytorium GitHub pod adresem:
 \url{github.com/JakubGrobelny/knapsack-problem-genetic-algorithm}.
 
